@@ -172,8 +172,8 @@ h3 { color: var(--ink); font-size: var(--type-body); line-height: var(--leading)
 .pub-link:hover { color: var(--ink); }
 .pub-link:hover span { text-decoration-color: currentColor; }
 .pub-tags { display: flex; flex-wrap: wrap; gap: 6px 12px; }
-.pub-tag { border: 0; padding: 0; font-size: var(--type-meta); line-height: inherit; color: var(--muted); text-decoration: underline dashed transparent; text-underline-offset: 3px; text-decoration-thickness: 1px; }
-.pub-tag:hover, .pub-tag.matched { color: var(--ink); text-decoration-color: var(--muted); }
+.pub-tag { border: 0; padding: 0; font-size: var(--type-meta); line-height: inherit; color: var(--muted); text-decoration: underline dashed; text-decoration-color: var(--link-rule); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.pub-tag:hover, .pub-tag.matched { color: var(--ink); text-decoration-color: var(--ink); }
 /* Dated updates and CV entries read as editorial rows rather than cards. */
 .news-list { list-style: none; padding: 0; margin: 0; }
 .news-item { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 16px; padding-block: 7px; border-bottom: 1px dashed var(--line); font-size: var(--type-body); line-height: var(--leading); }
@@ -252,6 +252,18 @@ footer { border-top: 2px solid var(--line); padding-block: 24px 32px; color: var
     .timeline-item { grid-template-columns: 1fr; gap: 7px; padding-block: 16px; }
     .timeline-date { padding-top: 0; }
     .misc-item { grid-template-columns: 22px minmax(0, 1fr); gap: 13px; }
+}
+/* Larger hit areas on small screens and touch devices; icons keep their size. */
+@media (max-width: 1000px), (pointer: coarse) {
+    .social-icons { gap: 0; }
+    .social-icons a { align-items: center; justify-content: center; min-width: 40px; min-height: 44px; }
+    .research-tag { min-width: 44px; min-height: 44px; }
+    .pub-tag { min-width: 44px; min-height: 44px; }
+    .pub-link { min-height: 44px; }
+    .pub-tags, .pub-links { row-gap: 0; }
+    .pub-footer { row-gap: 0; }
+    .news-toggle { min-height: 44px; }
+    .friend-gate-btn { min-height: 44px; }
 }
 /* Gently align the right-column headings when scrolling settles nearby. */
 @media (min-width: 1001px) {

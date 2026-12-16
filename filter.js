@@ -101,6 +101,16 @@ document.addEventListener('DOMContentLoaded', () => {
                 button.setAttribute('aria-pressed', String(active));
             });
         });
+        researchTags.forEach(button => {
+            const active = button.dataset.tag === tag;
+            const label = button.querySelector('.tag-label').textContent;
+            const count = button.querySelector('.tag-count');
+            count.hidden = !active;
+            count.textContent = active ? ` · ${matchingPublications.length}` : '';
+            button.setAttribute('aria-label', active
+                ? `${label}: ${matchingPublications.length} publications shown first`
+                : `Show ${label} publications first`);
+        });
         const orderedPublications = tag
             ? [...matchingPublications, ...otherPublications]
             : publications;
@@ -110,7 +120,7 @@ document.addEventListener('DOMContentLoaded', () => {
             focusedControl?.focus({ preventScroll: true });
         }
         if (filterStatus) {
-            const label = researchTags.find(button => button.dataset.tag === tag)?.textContent;
+            const label = researchTags.find(button => button.dataset.tag === tag)?.querySelector('.tag-label').textContent;
             filterStatus.textContent = tag
                 ? `${matchingPublications.length} of ${publications.length} publications match ${label}. Matching publications are shown first in their original order.`
                 : `All ${publications.length} publications shown in their original order.`;

@@ -31,7 +31,7 @@ const publications = [
             "Jiarong Jiang",
         ],
         venue: "ArXiv Preprint",
-        venueShort: "ArXiv",
+        venueShort: "arXiv",
         year: 2026,
         tags: ["vlm", "llm", "agents"],
         links: {
@@ -56,7 +56,7 @@ const publications = [
             "Jiayuan Mao",
         ],
         venue: "ArXiv Preprint",
-        venueShort: "ArXiv",
+        venueShort: "arXiv",
         venueNote: "The <strong>first</strong> agent-as-policy study for manipulation",
         year: 2026,
         tags: ["embodied", "agents", "vlm", "llm"],
@@ -79,7 +79,7 @@ const publications = [
             "Tianyi Zhou",
         ],
         venue: "ArXiv Preprint",
-        venueShort: "ArXiv",
+        venueShort: "arXiv",
         year: 2026,
         tags: ["llm", "agents"],
         links: {
@@ -123,7 +123,7 @@ const publications = [
             "Tianyi Zhou",
         ],
         venue: "ArXiv Preprint",
-        venueShort: "ArXiv",
+        venueShort: "arXiv",
         year: 2026,
         tags: ["llm", "agents"],
         links: {
@@ -143,7 +143,7 @@ const publications = [
             "Tianyi Zhou",
         ],
         venue: "ACM Conference on AI and Agentic Systems",
-        venueShort: "ACM CAIS 2026",
+        venueShort: "ACM CAIS",
         year: 2026,
         tags: ["llm", "agents"],
         links: {
@@ -163,7 +163,7 @@ const publications = [
             "Tianyi Zhou",
         ],
         venue: "Conference on Language Modeling",
-        venueShort: "COLM 2026",
+        venueShort: "COLM",
         year: 2026,
         tags: ["post-training", "vlm"],
         links: {
@@ -185,7 +185,7 @@ const publications = [
             "Cho-Jui Hsieh"
         ],
         venue: "ICLR 2026 Workshop ES-Reason",
-        venueShort: "ICLR 2026 WS",
+        venueShort: "ICLR ES-Reason Workshop",
         venueNote: "The <strong>first</strong> replicate of R1-zero's training on small VLM",
         year: 2026,
         award: "600+ Stars on GitHub",
@@ -267,7 +267,7 @@ function renderAuthors(authors) {
 
 function renderLinks(links) {
     const linkLabels = {
-        paper: 'Paper',
+        paper: 'PDF',
         arxiv: 'arXiv',
         code: 'Code',
         project: 'Project',
@@ -302,14 +302,12 @@ function renderLinks(links) {
 
 function renderTags(tags) {
     return tags
-        .map(tag => `<button class="pub-tag" type="button" data-tag="${tag}" aria-pressed="false">${researchTags.find(item => item.id === tag)?.label || tag}</button>`)
+        .map(tag => `<button class="pub-tag" type="button" data-tag="${tag}" aria-pressed="false" aria-controls="publications-list" title="Show ${researchTags.find(item => item.id === tag)?.label || tag} publications first">${researchTags.find(item => item.id === tag)?.label || tag}</button>`)
         .join('\n');
 }
 
 function renderPublication(pub) {
-    const venueName = pub.venueShort
-        ? `${pub.venue} (${pub.venueShort})`
-        : pub.venue;
+    const venueName = pub.venueShort || pub.venue;
     const venueDisplay = pub.venueNote
         ? `${venueName}, ${pub.year} | ${pub.venueNote}`
         : `${venueName}, ${pub.year}`;
