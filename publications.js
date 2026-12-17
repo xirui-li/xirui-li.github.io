@@ -111,29 +111,6 @@ const publications = [
     //     }
     // },
     {
-        title: "SuperMinds Test: Actively Evaluating Collective Intelligence of Agent Society via Probing Agents",
-        image: "images/IMG_0400.JPG",  // Add your paper thumbnail here
-        altImage: "images/IMG_0400.png",
-        authors: [
-            { name: "Xirui Li", equalContrib: true, me: true},
-            { name: "Ming Li", equalContrib: true},
-            "Yunze Xiao",
-            "Ryan Wang",
-            "Dianqi Li",
-            "Tianyi Zhou",
-        ],
-        venue: "ArXiv Preprint",
-        venueShort: "arXiv",
-        year: 2026,
-        tags: ["llm", "agents"],
-        links: {
-            paper: "https://arxiv.org/pdf/2604.22452",
-            arxiv: "https://arxiv.org/abs/2604.22452",
-            code: "https://github.com/xirui-li/MoltBook-Evaluation",
-            project: "https://ai-agent-society.com",
-        }
-    },
-    {
         title: "Does Socialization Emerge in AI Agent Society? A Case Study of Moltbook",
         image: "images/IMG_0399.JPG",  // Add your paper thumbnail here
         altImage: "images/IMG_0399.png",
