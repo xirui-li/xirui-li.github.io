@@ -30,9 +30,9 @@ const publications = [
             "Lin Pan",
             "Jiarong Jiang",
         ],
-        venue: "ArXiv Preprint",
-        venueShort: "arXiv",
-        year: 2026,
+        venue: "International Conference on Learning Representations",
+        venueShort: "ICLR",
+        year: 2027,
         tags: ["vlm", "llm", "agents"],
         links: {
             paper: "https://arxiv.org/pdf/2609.36380",
